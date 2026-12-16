@@ -1,0 +1,29 @@
+{
+  "_note": "Default maximum inspection intervals in years, as commonly applied. These are editable configuration, not code text. Check every value against your licensed edition of the code and your owner-user procedures before use.",
+  "piping": {
+    "basis": "API 570 style: thickness interval is the lesser of half the remaining life and the class maximum.",
+    "half_life_factor": 0.5,
+    "classes": {
+      "1": {"thickness": 5, "external": 5},
+      "2": {"thickness": 10, "external": 5},
+      "3": {"thickness": 10, "external": 10},
+      "4": {"thickness": null, "external": null}
+    },
+    "injection_point_thickness": 3
+  },
+  "vessel": {
+    "basis": "API 510 style: internal or on-stream interval is the lesser of half the remaining life and the maximum. A short remaining life allows the full life up to a cap.",
+    "half_life_factor": 0.5,
+    "internal_max": 10,
+    "external_max": 5,
+    "short_life_threshold": 4,
+    "short_life_cap": 2
+  },
+  "tank": {
+    "basis": "API 653 style: shell thickness interval is the lesser of RCA divided by twice the rate, and the maximum. Unknown rate uses the unknown-rate interval.",
+    "half_life_factor": 0.5,
+    "shell_ut_max": 15,
+    "shell_ut_unknown_rate": 5,
+    "external_max": 5
+  }
+}
