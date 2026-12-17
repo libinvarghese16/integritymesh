@@ -53,9 +53,11 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
   return res.status === 204 ? (undefined as T) : res.json()
 }
 
+import { mockApi } from './demo/mockApi'
+
 const post = (body: unknown) => ({ method: 'POST', body: JSON.stringify(body) })
 
-export const api = {
+const realApi = {
   dashboard: (sector?: string) => req<Dashboard>(`/dashboard${sector && sector !== 'all' ? `?sector=${sector}` : ''}`),
   equipment: (q?: string) => req<EquipmentListItem[]>(`/equipment${q ? `?q=${encodeURIComponent(q)}` : ''}`),
   equipmentDetail: (id: number) => req<EquipmentDetail>(`/equipment/${id}`),
@@ -68,3 +70,6 @@ export const api = {
   preview: (cmlId: number, body: { taken_on: string; values: number[] }) => req<Assessment>(`/cmls/${cmlId}/preview`, post(body)),
   deleteReading: (id: number) => req<void>(`/readings/${id}`, { method: 'DELETE' }),
 }
+
+export const DEMO = import.meta.env.VITE_DEMO === '1'
+export const api: typeof realApi = DEMO ? mockApi : realApi

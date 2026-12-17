@@ -27,6 +27,7 @@ export default function CmlPage() {
   const id = Number(useParams().id)
   const { data, error, loading, reload } = useAsync(() => api.cml(id), [id])
   const [busy, setBusy] = useState<number | null>(null)
+  const [armed, setArmed] = useState<number | null>(null)
 
   if (error) return <><TopBar crumb="CML" title="CML" /><div className="content"><ErrorBox msg={error} /></div></>
   if (loading && !data) return <><TopBar crumb="CML" title="CML" /><div className="content"><Loading /></div></>
@@ -36,9 +37,9 @@ export default function CmlPage() {
   const lifeTone = a.status === 'alert' ? { bg: '#FFF4F2', bd: '#F4B8B0', c: '#A51C12' } : a.status === 'monitor' ? { bg: '#FFF7E6', bd: '#F5D9A0', c: '#7A4E00' } : null
 
   async function remove(rid: number) {
-    if (!window.confirm('Delete this reading? The assessment will be recalculated.')) return
+    if (armed !== rid) { setArmed(rid); return }
     setBusy(rid)
-    try { await api.deleteReading(rid); reload() } finally { setBusy(null) }
+    try { await api.deleteReading(rid); setArmed(null); reload() } finally { setBusy(null) }
   }
 
   return (
@@ -97,7 +98,9 @@ export default function CmlPage() {
                 <td className="num">{r.values.map(v => v.toFixed(2)).join(' · ')}</td>
                 <td className="r num" style={{ fontWeight: 700 }}>{r.minimum.toFixed(2)}</td>
                 <td>{[r.method, r.probe].filter(Boolean).join(', ')}</td>
-                <td><button className="btn icon" aria-label={`Delete reading of ${fmtDate(r.taken_on)}`} disabled={busy === r.id} onClick={() => remove(r.id)}><Icon name="trash" size={18} /></button></td>
+                <td>{armed === r.id
+                  ? <button className="btn" style={{ color: '#A51C12', borderColor: '#F4B8B0' }} disabled={busy === r.id} onClick={() => remove(r.id)} onBlur={() => setArmed(null)} autoFocus>Delete?</button>
+                  : <button className="btn icon" aria-label={`Delete reading of ${fmtDate(r.taken_on)}`} onClick={() => remove(r.id)}><Icon name="trash" size={18} /></button>}</td>
               </tr>))}</tbody>
           </table></div>
         </section>

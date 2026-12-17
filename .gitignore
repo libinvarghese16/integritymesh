@@ -7,3 +7,4 @@ node_modules/
 frontend/dist/
 .venv/
 .env
+frontend/dist-demo/

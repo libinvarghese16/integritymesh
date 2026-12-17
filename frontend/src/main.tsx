@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, MemoryRouter, Route, Routes } from 'react-router-dom'
+import { DEMO } from './api'
 import { Layout } from './components/Layout'
 import Assets from './pages/Assets'
 import CmlPage from './pages/CmlPage'
@@ -10,9 +11,11 @@ import Field from './pages/Field'
 import Thickness from './pages/Thickness'
 import './styles.css'
 
+const Router = DEMO ? MemoryRouter : BrowserRouter
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <Router>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Dashboard />} />
@@ -24,6 +27,6 @@ createRoot(document.getElementById('root')!).render(
           <Route path="*" element={<div className="content"><h1 className="h">Page not found</h1></div>} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </Router>
   </StrictMode>,
 )

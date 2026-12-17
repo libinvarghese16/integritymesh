@@ -1,5 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { DEMO } from '../api'
+import { resetDemo } from '../demo/mockApi'
 import { Icon } from './ui'
 
 const NAV = [
@@ -30,7 +32,13 @@ export function Layout() {
           <div style={{ color: '#fff', fontWeight: 600 }}>Code basis</div>API 570 · API 510 · API 653<br />Interval limits are editable settings
         </div>
       </nav>
-      <div className="main"><Outlet /></div>
+      <div className="main">
+        {DEMO && <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: '8px 16px', background: '#FFF0D1', color: '#5A3A00', fontSize: 13 }}>
+          <span style={{ flex: '1 1 220px' }}>Demo with sample plant data. Your changes stay on this device only.</span>
+          <button className="btn" style={{ minHeight: 36 }} onClick={() => { resetDemo(); window.location.reload() }}>Reset demo data</button>
+        </div>}
+        <Outlet />
+      </div>
     </div>
   )
 }
